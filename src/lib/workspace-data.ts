@@ -1,0 +1,6 @@
+import { queryOptions } from '@tanstack/react-query';
+import { rpc,loadAgency } from './portal-api';
+import { canEnter,type PortalRoles } from './access';
+import type { PortalData,Row } from './portal';
+export const emptyData:PortalData={clients:[],creators:[],deals:[],videos:[],reviews:[],payouts:[],payments:[],team:[],ugc:[],ugcPosts:[]};
+export function workspaceQuery(area:string){return queryOptions({queryKey:['workspace',area],queryFn:async()=>{const roles=await rpc<PortalRoles>('portal_roles');if(!canEnter(area,roles))throw new Error(`This account cannot open the ${area} area. Choose its own login.`);if(area==='agency')return {roles,data:await loadAgency(),dashboard:null};if(area==='brand')return {roles,data:emptyData,dashboard:await rpc<any>('brand_dashboard')};const raw=await rpc<{creators:Row[];deals:Row[]}>('creator_portal');const clients=new Map<string,Row>();for(const d of raw.deals)for(const a of d['allocations']??[])clients.set(a.client_id,{id:a.client_id,name:a.brand,color:a.color});return {roles,dashboard:null,data:{...emptyData,creators:raw.creators,deals:raw.deals,clients:[...clients.values()],videos:raw.deals.flatMap(d=>d['videos']??[]),payments:raw.deals.flatMap(d=>d['payments']??[]),payouts:raw.deals.flatMap(d=>d['money']?[d['money']]:[])}}}})}

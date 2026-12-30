@@ -1,0 +1,1 @@
+REVOKE ALL ON public.documents FROM anon;

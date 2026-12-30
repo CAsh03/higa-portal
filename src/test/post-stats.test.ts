@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parsePostUrl, parseReading } from '../lib/post-stats';
 import { refreshPosts } from '../lib/post-stats.server';

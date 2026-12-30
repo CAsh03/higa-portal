@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Secrets and Supabase settings live in Netlify's environment variables, not here.
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  BUN_VERSION = "1.4.5"
+  NODE_VERSION = "22"

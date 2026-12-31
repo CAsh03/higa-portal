@@ -4,9 +4,11 @@ import { parsePostUrl, parseReading, PostStatsError, type Platform, type Reading
 type Claim = { deliverable_id: string; platform: Platform; url: string };
 export type RunResult = { checked: number; ok: number; review: number; failed: number };
 const db = supabaseAdmin as any;
+// Changed only by `bun run local`, which serves practice numbers.
+const service = () => process.env['SCRAPECREATORS_BASE_URL'] ?? 'https://api.scrapecreators.com';
 const endpoints: Record<Platform, string> = {
-  tiktok: 'https://api.scrapecreators.com/v2/tiktok/video',
-  instagram: 'https://api.scrapecreators.com/v1/instagram/post',
+  tiktok: '/v2/tiktok/video',
+  instagram: '/v1/instagram/post',
 };
 
 async function request(url: string, init: RequestInit = {}) {
@@ -32,7 +34,7 @@ export async function fetchReading(platform: Platform, link: string): Promise<Re
   const key = process.env['SCRAPECREATORS_API_KEY'];
   if (!key) throw new PostStatsError('service', 'Add the ScrapeCreators API key to start automatic stats.');
   const post = await resolvePost(platform, link);
-  const response = await request(`${endpoints[platform]}?url=${encodeURIComponent(post.url)}`, { headers: { 'x-api-key': key } });
+  const response = await request(`${service()}${endpoints[platform]}?url=${encodeURIComponent(post.url)}`, { headers: { 'x-api-key': key } });
   if (response.status === 401) throw new PostStatsError('service', 'The ScrapeCreators API key was rejected.');
   if (response.status === 402) throw new PostStatsError('service', 'ScrapeCreators is out of credits.');
   if (response.status === 404 || response.status === 403) throw new PostStatsError('not_found', 'Post not found. It may be private or deleted.');

@@ -13,6 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import appCss from "../styles.css?url";
 
+// Set only by `bun run local`.
+const localCopy = import.meta.env["VITE_LOCAL_COPY"] as string | undefined;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -127,6 +130,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      {localCopy && <div className="local-copy-note">Local copy{localCopy === "practice-stats" && " · Post stats are practice numbers, not real"}</div>}
     </QueryClientProvider>
   );
 }

@@ -38,3 +38,6 @@ dist-ssr
 !.env.example
 supabase/.temp
 supabase/.branches
+
+# Local database and uploads
+/.local/

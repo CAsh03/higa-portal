@@ -12,11 +12,11 @@ const hosts: Record<Platform, string[]> = {
   tiktok: ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'],
   instagram: ['instagram.com', 'www.instagram.com'],
 };
-const names: Record<Platform, string> = { tiktok: 'TikTok', instagram: 'Instagram' };
+const names: Record<Platform, string> = { tiktok: 'a TikTok', instagram: 'an Instagram' };
 
 /** Returns the post's ID, or null for a short/share link that has to be followed first. */
 export function parsePostUrl(platform: Platform, value: string): { id: string; url: string } | null {
-  const bad = () => new PostStatsError('bad_link', `This is not a link to a ${names[platform]} post.`);
+  const bad = () => new PostStatsError('bad_link', `This is not a link to ${names[platform]} post.`);
   let url: URL;
   try { url = new URL(value); } catch { throw bad(); }
   if (url.protocol !== 'https:' || url.port || url.username || url.password || !hosts[platform].includes(url.hostname)) throw bad();

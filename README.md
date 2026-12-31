@@ -6,11 +6,28 @@ Built with TanStack Start, React, Tailwind and Supabase.
 
 ## Run it locally
 
+Install [Bun](https://bun.sh), then:
+
 ```bash
 bun install
-cp .env.example .env   # then fill in the values
-bun run dev
+bun run local
 ```
+
+Open http://localhost:3000. This runs the whole app on your computer with its own database, logins, file storage and mailbox. It needs no accounts or keys.
+
+| Area | Email | Password |
+| --- | --- | --- |
+| Agency | `agency@example.com` | `password123` |
+| Creator | `alex@example.com` | `password123` |
+| Brand | `brand@example.com` | `password123` |
+
+- Data is kept in `.local`. To start fresh, run `bun run local --reset`.
+- Sign-in and password links appear at http://127.0.0.1:54321/mail instead of being emailed.
+- **Post stats are practice numbers, not real.** For real ones, put `SCRAPECREATORS_API_KEY` in `.env` and restart.
+- New files in `supabase/migrations` are applied on the next start.
+- `local/backend.ts` stands in for Supabase and covers only what the app uses today.
+
+To use a real Supabase project instead, copy `.env.example` to `.env`, fill it in and run `bun run dev`.
 
 Checks: `bun run typecheck`, `bun run test`, `bun run build`. GitHub runs them on every push.
 

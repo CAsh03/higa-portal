@@ -914,6 +914,20 @@ export type Database = {
         Args: { p_kind: string; p_target: string; p_user: string }
         Returns: undefined
       }
+      save_deal: {
+        Args: {
+          p_allocations: Json
+          p_creator_id: string
+          p_currency: string
+          p_id: string | null
+          p_is_lost: boolean
+          p_payment_plan: string
+          p_stage: string
+          p_tiers: Json
+          p_total_amount: number
+        }
+        Returns: string
+      }
       submit_onboarding: {
         Args: { p_details: Json; p_role: string }
         Returns: string
